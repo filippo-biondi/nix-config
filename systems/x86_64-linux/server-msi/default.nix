@@ -95,6 +95,10 @@
         description = "Workout timer and log for Wear OS, mirrored to GitHub";
         mirror = true;
       };
+      watch-buttons = {
+        description = "Custom actions for the Galaxy Watch buttons, mirrored to GitHub";
+        mirror = true;
+      };
     };
   };
   # ccg.self-hosting.proxmox.enable = true;
