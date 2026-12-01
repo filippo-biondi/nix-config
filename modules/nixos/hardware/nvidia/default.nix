@@ -55,7 +55,7 @@ in {
 
     # Add nvtop to the system packages
     environment.systemPackages = with pkgs; [
-      nvtopPackages.full
+      nvtop
     ];
 
     hardware.nvidia-container-toolkit.enable = true;
