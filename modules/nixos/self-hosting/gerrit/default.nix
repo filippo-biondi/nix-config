@@ -68,7 +68,7 @@ in {
         };
       };
       settings = {
-        gerrit.canonicalWebUrl = "https://${host}.${tailscale.tailnet}/";
+        gerrit.canonicalWebUrl = "https://${host}.${tailscale.tailnet}:8080/";
         httpd.listenUrl = "proxy-https://127.0.0.1:8080/";
         sshd.listenAddress = "*:29418";
         # No mail server here: every notification would fail
@@ -94,7 +94,7 @@ in {
 
     sops.secrets."gerrit/github-token".sopsFile = "${inputs.secrets}/secrets/${host}/secrets.yaml";
 
-    ccg.networking.tailscale.serve."443" = "http://127.0.0.1:8080";
+    ccg.networking.tailscale.serve."8080" = "http://127.0.0.1:8080";
 
     networking.firewall = {
       interfaces.tailscale0.allowedTCPPorts = [29418];

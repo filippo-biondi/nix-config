@@ -44,8 +44,9 @@ in {
     };
 
     # One unit sets them all, one after another: tailscale serve changes a config
-    # of its own, and two at once can fail on each other. Kept active, a switch
-    # runs it again only when they change
+    # of its own, and two at once can fail on each other. It starts from none, so
+    # that one taken out of the list goes. Kept active, a switch runs it again only
+    # when they change
     systemd.services.tailscale-serve = lib.mkIf (cfg.serve != {}) {
       after = ["tailscaled.service"];
       wants = ["tailscaled.service"];
@@ -56,10 +57,12 @@ in {
         Restart = "on-failure";
         RestartSec = 10;
       };
-      script = lib.concatStrings (lib.mapAttrsToList (port: target: ''
-          ${config.services.tailscale.package}/bin/tailscale serve --bg --https=${port} ${target}
-        '')
-        cfg.serve);
+      script =
+        "${config.services.tailscale.package}/bin/tailscale serve reset\n"
+        + lib.concatStrings (lib.mapAttrsToList (port: target: ''
+            ${config.services.tailscale.package}/bin/tailscale serve --bg --https=${port} ${target}
+          '')
+          cfg.serve);
     };
 
     sops.secrets."tailscale/authkey" = {
