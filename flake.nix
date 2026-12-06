@@ -48,6 +48,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    workout-watch = {
+      url = "git+ssh://git@github.com/filippo-biondi/workout-watch.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
 
     secrets.url = "git+ssh://git@github.com/filippo-biondi/nix-secrets.git";
@@ -98,6 +103,7 @@
         disko.nixosModules.disko
         proxmox-nixos.nixosModules.proxmox-ve
         interpelli-bot.nixosModules.default
+        workout-watch.nixosModules.default
       ];
       homes.modules = [
         ./modules/usersCatalog

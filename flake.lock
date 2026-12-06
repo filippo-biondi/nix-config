@@ -626,7 +626,8 @@
         "secrets": "secrets",
         "snowfall-lib": "snowfall-lib",
         "sops-nix": "sops-nix",
-        "treefmt-nix": "treefmt-nix"
+        "treefmt-nix": "treefmt-nix",
+        "workout-watch": "workout-watch"
       }
     },
     "secrets": {
@@ -815,6 +816,26 @@
         "owner": "numtide",
         "repo": "flake-utils",
         "type": "github"
+      }
+    },
+    "workout-watch": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796567571,
+        "narHash": "sha256-ZnPslTKPUSi5WcEcjQwMM0f4qW3fLKo3/x3nkSgOiDc=",
+        "ref": "refs/heads/main",
+        "rev": "95197cb859246f750c682b4c7d48d50012d710ab",
+        "revCount": 85,
+        "type": "git",
+        "url": "ssh://git@github.com/filippo-biondi/workout-watch.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/filippo-biondi/workout-watch.git"
       }
     }
   },
