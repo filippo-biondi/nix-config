@@ -3,11 +3,11 @@
     "claude-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796562907,
-        "narHash": "sha256-khs9+qPKzpK9HVND6+Rq9ccbE4yLKzDQiEtHSm1SYHI=",
+        "lastModified": 1796574406,
+        "narHash": "sha256-iYx61WSFZAGS31KYX4gM3h3eze3CJDBm/bvsq7Ca9zE=",
         "ref": "refs/heads/main",
-        "rev": "73487773df24c5505bf7a61a1c559c4e113033db",
-        "revCount": 23,
+        "rev": "6105c22e0c15a9433822d144dc66223ce5c44bbf",
+        "revCount": 25,
         "type": "git",
         "url": "ssh://git@github.com/filippo-biondi/claude-plugins.git"
       },
