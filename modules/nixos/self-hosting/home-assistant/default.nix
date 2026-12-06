@@ -40,6 +40,9 @@ in {
     networking.firewall.allowedUDPPorts = [5540];
 
     # https://<host>.<tailnet>:8123, with a certificate from Tailscale
-    ccg.networking.tailscale.serve."8123" = "http://127.0.0.1:8123";
+    ccg.networking.gate.sites."8123" = {
+      backend = "http://127.0.0.1:8123";
+      websockets = true;
+    };
   };
 }

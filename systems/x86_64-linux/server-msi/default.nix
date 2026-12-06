@@ -51,6 +51,8 @@
     exitNode = true;
     routes = ["192.168.178.0/24"];
   };
+  # Who may use what it serves on the tailnet: only its owner, on their own devices
+  ccg.networking.gate.owner = "biondifilippo00@gmail.com";
   # DNS filtering for the tailnet and the home network
   ccg.networking.blocky.enable = true;
   # Watches server-casa, which watches this server

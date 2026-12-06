@@ -53,4 +53,16 @@
       description = "A program, run as root and with nothing on PATH: send <text>";
     };
   };
+
+  # A website put on the tailnet behind the gate, config.ccg.networking.gate
+  siteType = lib.types.submodule {
+    options = {
+      # What answers there, as nginx proxy_pass takes it: http://127.0.0.1:8080, or
+      # http://unix:/run/app/socket: for a socket nginx may open
+      backend = lib.mkOption {type = lib.types.str;};
+      websockets = lib.ccg.mkBoolOpt' false;
+      # More of nginx's settings for it, such as a larger body size
+      extraConfig = lib.ccg.mkOpt' lib.types.lines "";
+    };
+  };
 }

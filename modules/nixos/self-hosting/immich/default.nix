@@ -27,6 +27,16 @@ in {
     };
 
     # https://<host>.<tailnet>:8443, with a certificate from Tailscale
-    ccg.networking.tailscale.serve."8443" = "http://127.0.0.1:${toString config.services.immich.port}";
+    ccg.networking.gate.sites."8443" = {
+      backend = "http://127.0.0.1:${toString config.services.immich.port}";
+      websockets = true;
+      # Photos and videos in one request, as Immich asks of a proxy
+      extraConfig = ''
+        client_max_body_size 50000M;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        send_timeout 600s;
+      '';
+    };
   };
 }

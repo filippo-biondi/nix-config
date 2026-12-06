@@ -8,7 +8,8 @@
 }: let
   cfg = config.ccg.self-hosting.gerrit;
   tailscale = config.ccg.networking.tailscale;
-  rootOnly = "OUTPUT -o lo -d 127.0.0.1 -p tcp --dport 8080 -m owner ! --uid-owner 0 -j REJECT";
+  # Claude's way in, to the REST API alone, signing in with its own password
+  claudeOnly = "OUTPUT -o lo -d 127.0.0.1 -p tcp --dport 8099 -m owner ! --uid-owner claude -j REJECT";
 
   github = "https://github.com/filippo-biondi";
 
@@ -94,13 +95,29 @@ in {
 
     sops.secrets."gerrit/github-token".sopsFile = "${inputs.secrets}/secrets/${host}/secrets.yaml";
 
-    ccg.networking.tailscale.serve."8080" = "http://127.0.0.1:8080";
+    ccg.networking.gate.sites."8080".backend = "http://127.0.0.1:8080";
+    services.nginx.virtualHosts.gerrit-claude = {
+      listen = [
+        {
+          addr = "127.0.0.1";
+          port = 8099;
+        }
+      ];
+      locations."/".return = "403";
+      # Without the login headers, which would sign it in as whoever they name
+      locations."/a/" = {
+        proxyPass = "http://127.0.0.1:8080";
+        extraConfig = ''
+          proxy_set_header Tailscale-User-Login "";
+          proxy_set_header Tailscale-User-Name "";
+        '';
+      };
+    };
 
     networking.firewall = {
       interfaces.tailscale0.allowedTCPPorts = [29418];
-      # Only tailscaled (root) may reach Gerrit: anyone else could forge the login headers
-      extraCommands = "iptables -C ${rootOnly} || iptables -A ${rootOnly}";
-      extraStopCommands = "iptables -D ${rootOnly} || true";
+      extraCommands = "iptables -C ${claudeOnly} || iptables -A ${claudeOnly}";
+      extraStopCommands = "iptables -D ${claudeOnly} || true";
     };
   };
 }

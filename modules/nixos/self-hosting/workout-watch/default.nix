@@ -11,12 +11,20 @@ in {
     services.workout-watch = {
       enable = true;
       # Its only user, as tailscale serve names them
-      login = "biondifilippo00@gmail.com";
+      login = config.ccg.networking.gate.owner;
     };
     # Its SQLite file, copied with the server stopped. Under private/, as its user is dynamic
     ccg.backup.services.workout-watch.paths = ["/var/lib/private/workout-watch"];
 
     # https://<host>.<tailnet>:8095, the address the phone app is built with
-    ccg.networking.tailscale.serve."8095" = "unix:${config.services.workout-watch.socket}";
+    ccg.networking.gate.sites."8095".backend = "http://unix:${config.services.workout-watch.socket}:";
+    # Its socket for nginx too: a group they share, its socket writable by it
+    users.groups.workout-watch = {};
+    systemd.services.workout-watch.serviceConfig = {
+      Group = "workout-watch";
+      RuntimeDirectoryMode = lib.mkForce "0750";
+      UMask = lib.mkForce "0007";
+    };
+    systemd.services.nginx.serviceConfig.SupplementaryGroups = ["workout-watch"];
   };
 }
