@@ -93,6 +93,10 @@
   # A Raspberry Pi 3B+ has 1 GB of RAM
   zramSwap.enable = true;
 
+  # The cached package with every locale: a build of only the ones in use
+  # isn't cached, and msi builds it for aarch64 under emulation, slowly
+  i18n.supportedLocales = ["all"];
+
   # ======================== DO NOT CHANGE THIS ========================
   system.stateVersion = "26.05";
   # ======================== DO NOT CHANGE THIS ========================
