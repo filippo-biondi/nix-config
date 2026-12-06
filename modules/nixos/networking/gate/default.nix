@@ -14,8 +14,8 @@
     then null
     else lib.head port;
   localPorts = lib.filter (port: port != null) (map localPort (lib.attrValues cfg.sites));
-  nginxOnly = map (port: "OUTPUT -o lo -d 127.0.0.1 -p tcp --dport ${port} -m owner ! --uid-owner nginx -j REJECT") localPorts;
-  nginxOnly6 = map (port: "OUTPUT -o lo -d ::1 -p tcp --dport ${port} -m owner ! --uid-owner nginx -j REJECT") localPorts;
+  nginxOnly = map (port: "-o lo -d 127.0.0.1 -p tcp --dport ${port} -m owner ! --uid-owner nginx -j REJECT") localPorts;
+  nginxOnly6 = map (port: "-o lo -d ::1 -p tcp --dport ${port} -m owner ! --uid-owner nginx -j REJECT") localPorts;
 in {
   options.ccg.networking.gate = {
     # Put on the tailnet with HTTPS, by port, letting through only owner
@@ -55,13 +55,21 @@ in {
       cfg.sites;
     };
 
+    # In a chain of its own, emptied on every reload: a rule taken out of the list goes
     networking.firewall = {
       extraCommands =
-        lib.concatMapStrings (rule: "iptables -C ${rule} || iptables -A ${rule}\n") nginxOnly
-        + lib.concatMapStrings (rule: "ip6tables -C ${rule} || ip6tables -A ${rule}\n") nginxOnly6;
-      extraStopCommands =
-        lib.concatMapStrings (rule: "iptables -D ${rule} || true\n") nginxOnly
-        + lib.concatMapStrings (rule: "ip6tables -D ${rule} || true\n") nginxOnly6;
+        lib.concatMapStrings (cmd: ''
+          ${cmd} -N gate 2>/dev/null || true
+          ${cmd} -F gate
+          ${cmd} -C OUTPUT -j gate 2>/dev/null || ${cmd} -A OUTPUT -j gate
+        '') ["iptables" "ip6tables"]
+        + lib.concatMapStrings (rule: "iptables -A gate ${rule}\n") nginxOnly
+        + lib.concatMapStrings (rule: "ip6tables -A gate ${rule}\n") nginxOnly6;
+      extraStopCommands = lib.concatMapStrings (cmd: ''
+        ${cmd} -D OUTPUT -j gate 2>/dev/null || true
+        ${cmd} -F gate 2>/dev/null || true
+        ${cmd} -X gate 2>/dev/null || true
+      '') ["iptables" "ip6tables"];
     };
   };
 }
