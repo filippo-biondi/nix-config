@@ -94,17 +94,7 @@ in {
 
     sops.secrets."gerrit/github-token".sopsFile = "${inputs.secrets}/secrets/${host}/secrets.yaml";
 
-    systemd.services.gerrit-tailscale-serve = {
-      after = ["tailscaled.service" "gerrit.socket"];
-      wants = ["tailscaled.service"];
-      wantedBy = ["multi-user.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        Restart = "on-failure";
-        RestartSec = 10;
-      };
-      script = "${config.services.tailscale.package}/bin/tailscale serve --bg --https=443 http://127.0.0.1:8080";
-    };
+    ccg.networking.tailscale.serve."443" = "http://127.0.0.1:8080";
 
     networking.firewall = {
       interfaces.tailscale0.allowedTCPPorts = [29418];

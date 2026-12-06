@@ -40,16 +40,6 @@ in {
     networking.firewall.allowedUDPPorts = [5540];
 
     # https://<host>.<tailnet>:8123, with a certificate from Tailscale
-    systemd.services.home-assistant-tailscale-serve = {
-      after = ["tailscaled.service" "home-assistant.service"];
-      wants = ["tailscaled.service"];
-      wantedBy = ["multi-user.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        Restart = "on-failure";
-        RestartSec = 10;
-      };
-      script = "${config.services.tailscale.package}/bin/tailscale serve --bg --https=8123 http://127.0.0.1:8123";
-    };
+    ccg.networking.tailscale.serve."8123" = "http://127.0.0.1:8123";
   };
 }

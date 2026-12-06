@@ -17,16 +17,6 @@ in {
     ccg.backup.services.workout-watch.paths = ["/var/lib/private/workout-watch"];
 
     # https://<host>.<tailnet>:8095, the address the phone app is built with
-    systemd.services.workout-watch-tailscale-serve = {
-      after = ["tailscaled.service" "workout-watch.service"];
-      wants = ["tailscaled.service"];
-      wantedBy = ["multi-user.target"];
-      serviceConfig = {
-        Type = "oneshot";
-        Restart = "on-failure";
-        RestartSec = 10;
-      };
-      script = "${config.services.tailscale.package}/bin/tailscale serve --bg --https=8095 unix:${config.services.workout-watch.socket}";
-    };
+    ccg.networking.tailscale.serve."8095" = "unix:${config.services.workout-watch.socket}";
   };
 }

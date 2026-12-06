@@ -16,6 +16,9 @@ in {
     exitNode = lib.ccg.mkBoolOpt' false;
     # Local networks, such as 192.168.178.0/24, reachable from the tailnet through this host
     routes = lib.ccg.mkOpt' (lib.types.listOf lib.types.str) [];
+    # Put on the tailnet with HTTPS, by port: the address of what answers there, as
+    # http://127.0.0.1:8080 or unix:/run/app/socket
+    serve = lib.ccg.mkOpt' (lib.types.attrsOf lib.types.str) {};
   };
   config = lib.mkIf cfg.enable {
     services.tailscale = {
@@ -38,6 +41,25 @@ in {
     systemd.services.tailscaled-set = {
       wantedBy = ["multi-user.target"];
       serviceConfig.RemainAfterExit = true;
+    };
+
+    # One unit sets them all, one after another: tailscale serve changes a config
+    # of its own, and two at once can fail on each other. Kept active, a switch
+    # runs it again only when they change
+    systemd.services.tailscale-serve = lib.mkIf (cfg.serve != {}) {
+      after = ["tailscaled.service"];
+      wants = ["tailscaled.service"];
+      wantedBy = ["multi-user.target"];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        Restart = "on-failure";
+        RestartSec = 10;
+      };
+      script = lib.concatStrings (lib.mapAttrsToList (port: target: ''
+          ${config.services.tailscale.package}/bin/tailscale serve --bg --https=${port} ${target}
+        '')
+        cfg.serve);
     };
 
     sops.secrets."tailscale/authkey" = {
