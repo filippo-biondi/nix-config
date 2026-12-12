@@ -53,6 +53,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    yahtzee-bot = {
+      url = "git+ssh://git@github.com/filippo-biondi/yahtzee-bot.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
 
     secrets.url = "git+ssh://git@github.com/filippo-biondi/nix-secrets.git";
@@ -104,6 +109,7 @@
         proxmox-nixos.nixosModules.proxmox-ve
         interpelli-bot.nixosModules.default
         workout-watch.nixosModules.default
+        yahtzee-bot.nixosModules.default
       ];
       homes.modules = [
         ./modules/usersCatalog

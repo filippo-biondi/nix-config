@@ -75,6 +75,7 @@
   };
   ccg.self-hosting.interpelli-bot.enable = true;
   ccg.self-hosting.workout-watch.enable = true;
+  ccg.self-hosting.yahtzee-bot.enable = true;
   ccg.self-hosting.gerrit = {
     enable = true;
     projects = {
