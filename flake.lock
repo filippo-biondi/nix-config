@@ -666,11 +666,11 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1794654145,
-        "narHash": "sha256-TbnJb/RdT/TfdojmZ7CwmQirZwGpoADk5E6LY9kxfBc=",
+        "lastModified": 1797084107,
+        "narHash": "sha256-vTfsLlb36oBzKb0GykPuQP34L7hdMi4c3/jcbblAciE=",
         "ref": "refs/heads/main",
-        "rev": "ec3d25108e3ccd524d9ae6aac03784c7debec58d",
-        "revCount": 19,
+        "rev": "c936e0b4afe1e2903bb813125a2c6c9f0b605f72",
+        "revCount": 20,
         "type": "git",
         "url": "ssh://git@github.com/filippo-biondi/nix-secrets.git"
       },
