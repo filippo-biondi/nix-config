@@ -102,6 +102,10 @@
         description = "Custom actions for the Galaxy Watch buttons, mirrored to GitHub";
         mirror = true;
       };
+      yahtzee-bot = {
+        description = "Telegram bot to play Yahtzee in group chats, mirrored to GitHub";
+        mirror = true;
+      };
     };
   };
   # ccg.self-hosting.proxmox.enable = true;
