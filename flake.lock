@@ -896,11 +896,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797081999,
-        "narHash": "sha256-Bj3jubFwP1JQBybz8oWmLmATqzx8iIR5oxH1xH+nXoQ=",
+        "lastModified": 1797085283,
+        "narHash": "sha256-D/rg7as1YS6b+HYSgx1d78BmHVn8c7wry5U1DLChLKY=",
         "ref": "refs/heads/main",
-        "rev": "36e5b52313cc2ca1880b9e350dccf08d18003a1a",
-        "revCount": 1,
+        "rev": "69d77014a27a7150a52b906d9d2a317d9b50017f",
+        "revCount": 2,
         "type": "git",
         "url": "ssh://git@github.com/filippo-biondi/yahtzee-bot.git"
       },
