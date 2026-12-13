@@ -107,6 +107,10 @@
         description = "Telegram bot to play Yahtzee in group chats, mirrored to GitHub";
         mirror = true;
       };
+      yacht-odds = {
+        description = "The dice game Yacht with its odds and perfect play, as a web app; mirrored to GitHub";
+        mirror = true;
+      };
     };
   };
   # ccg.self-hosting.proxmox.enable = true;
