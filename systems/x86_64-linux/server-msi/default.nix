@@ -79,6 +79,9 @@
   ccg.self-hosting.gerrit = {
     enable = true;
     projects = {
+      # Gerrit's own, inherited by all the others: only who is signed in reads
+      # the code and the reviews, not Anonymous Users as by default
+      All-Projects.settings."access.refs/heads/*".read = "group Registered Users";
       nix-config = {
         description = "nix-config, mirrored to GitHub";
         mirror = true;
