@@ -114,6 +114,10 @@
         description = "The dice game Yacht with its odds and perfect play, as a web app; mirrored to GitHub";
         mirror = true;
       };
+      vscode-gerrit-review = {
+        description = "VS Code extension to review Gerrit changes, mirrored to GitHub";
+        mirror = true;
+      };
     };
   };
   # ccg.self-hosting.proxmox.enable = true;
