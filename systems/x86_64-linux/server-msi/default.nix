@@ -118,6 +118,10 @@
         description = "VS Code extension to review Gerrit changes, mirrored to GitHub";
         mirror = true;
       };
+      interpelli-bot = {
+        description = "Telegram bot for Argo interpelli, mirrored to GitHub";
+        mirror = true;
+      };
     };
   };
   # ccg.self-hosting.proxmox.enable = true;
