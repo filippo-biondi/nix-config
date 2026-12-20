@@ -375,11 +375,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793439147,
-        "narHash": "sha256-TYPmJKp+GRZJkIZdQESxq/XVfoRuoVk5MdlyYhyC38E=",
+        "lastModified": 1797778385,
+        "narHash": "sha256-3E/NIXPpb/7HXRHY2/6OF17IiRKbCUhwjGfkhSf8Rqo=",
         "ref": "refs/heads/main",
-        "rev": "296603ae08e57f4cea32b80d0c4052886460bdaa",
-        "revCount": 138,
+        "rev": "2dca2827f49fa162aa1346cdf332e1491ea3a947",
+        "revCount": 139,
         "type": "git",
         "url": "ssh://git@github.com/filippo-biondi/interpelli-bot.git"
       },
