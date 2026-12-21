@@ -26,6 +26,7 @@
     # Read-only, so that Claude can't change its own settings. What it should
     # remember goes into the plugin, for review, not into notes of its own
     settings = {
+      autoCompactWindow = 400000;
       autoMemoryEnabled = false;
       theme = "dark";
     };
