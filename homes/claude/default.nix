@@ -11,6 +11,12 @@
     enable = true;
     user = config.ccg.usersCatalog.${host}.claude;
   };
+  # Commits are filippo's, as GitHub credits them with this address; Claude,
+  # from user.*, stays their committer, as Gerrit needs the uploader to be
+  programs.git.settings.author = {
+    name = config.ccg.usersCatalog.${host}.filippo.fullName;
+    email = "83963482+filippo-biondi@users.noreply.github.com";
+  };
 
   ccg.coding.claude-code = {
     enable = true;
