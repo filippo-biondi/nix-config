@@ -122,6 +122,7 @@
         description = "Telegram bot for Argo interpelli, mirrored to GitHub";
         mirror = true;
       };
+      schisma.description = "Real-time strategy game for LAN play";
     };
   };
   # ccg.self-hosting.proxmox.enable = true;
